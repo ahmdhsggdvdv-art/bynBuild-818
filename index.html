@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب دلوقتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="shopName"></h1>
+  <p id="tagline"></p>
+</header>
+
+<main>
+  <form id="orderForm" novalidate>
+    <section>
+      <h2>عايز إيه؟</h2>
+      <div class="cats" id="cats" role="radiogroup" aria-label="القسم"></div>
+    </section>
+
+    <section id="servicesSec" hidden>
+      <h2>اختار الخدمة</h2>
+      <div class="services" id="services" role="radiogroup" aria-label="الخدمة"></div>
+      <label class="qty">العدد
+        <span class="stepper">
+          <button type="button" id="minus" aria-label="نقّص">−</button>
+          <input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric">
+          <button type="button" id="plus" aria-label="زوّد">+</button>
+        </span>
+      </label>
+    </section>
+
+    <section id="detailsSec" hidden>
+      <h2>بياناتك</h2>
+      <label>اسمك
+        <input id="name" required autocomplete="name">
+      </label>
+      <label>رقم واتساب
+        <input id="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="01xxxxxxxxx">
+      </label>
+      <label>الإيميل <small>(اختياري)</small>
+        <input id="email" type="email" autocomplete="email">
+      </label>
+      <label id="targetLabel"><span id="targetText"></span>
+        <input id="target" required>
+      </label>
+      <label>طريقة الدفع
+        <select id="payment"></select>
+      </label>
+      <label>ملاحظات <small>(اختياري)</small>
+        <textarea id="notes" rows="3"></textarea>
+      </label>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <div class="bar" id="bar" hidden>
+      <div class="total">
+        <span>الإجمالي</span>
+        <strong id="total">0</strong>
+      </div>
+      <button type="submit" id="submitBtn">ابعت الطلب</button>
+    </div>
+  </form>
+
+  <section id="done" class="done" hidden>
+    <h2>الطلب اتسجّل ✅</h2>
+    <p>رقم طلبك: <strong id="orderNo"></strong></p>
+    <p id="doneMsg"></p>
+    <a id="waBtn" class="wa" target="_blank" rel="noopener">كمّل على واتساب</a>
+    <button type="button" id="again" class="ghost">طلب جديد</button>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
